@@ -1,5 +1,5 @@
 1. [Introduction](https://github.com/makingthematrix/gailibrary/wiki/Introduction)
-2. Cells and values
+2. [Cells and values](https://github.com/makingthematrix/gailibrary/wiki/Cells-and-values)
 3. Functions and the Function Library
 4. lazy vals
 5. Variables and pseudo-random numbers generators
