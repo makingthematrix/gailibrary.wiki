@@ -3,10 +3,10 @@ There should be a set of utility methods and traits working on spatial graphs (p
 
 Types of graphs:
 1. Path
-1.1. DirectedPath (a special case of a state diagram)
-1.2. UndirectedPath (a path from the point A to B)
+1. 1. DirectedPath (a special case of a state diagram)
+1. 2. UndirectedPath (a path from the point A to B)
 2. DirectedGraph (a state diagram)
-2.1. DecisionTree
+2. 1. DecisionTree
 3. UndirectedGraph (a map)
 
 A graph consists of nodes and edges. Each node has an id, unique within the graph, but shared among other graphs. We assume that nodes with the same id in different graphs correspond to different characteristics of the same object. We can, for example, ask the position graph about the node closest to the NPC and a node closest to the player and then we can use their ids to ask the out-of-sight graph if NPC and the player see each other.
