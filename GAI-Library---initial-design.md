@@ -1,4 +1,4 @@
-1. Introduction
+1. [Introduction](https://github.com/makingthematrix/gailibrary/wiki/Introduction)
 2. Cells and values
 3. Functions and the Function Library
 4. lazy vals
