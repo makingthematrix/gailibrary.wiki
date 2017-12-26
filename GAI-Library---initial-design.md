@@ -1,0 +1,15 @@
+1. Introduction
+2. Cells and values
+3. Functions and the Function Library
+4. lazy vals
+5. Variables and pseudo-random numbers generators
+6. Cell types
+7. Graphs
+8. Identifiers
+9. The main loop
+10. A use-case: soldiers attacking the player
+11. More about the main loop
+12. More about lazy vals
+13. CUDA
+14. JSON
+15. What's next?
