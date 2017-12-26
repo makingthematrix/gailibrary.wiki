@@ -7,7 +7,7 @@
 7. [Graphs](https://github.com/makingthematrix/gailibrary/wiki/Graphs)
 8. [Identifiers](https://github.com/makingthematrix/gailibrary/wiki/Identifiers)
 9. [The main loop](https://github.com/makingthematrix/gailibrary/wiki/The-main-loop)
-10. A use-case: soldiers attacking the player
+10. [A use case: Soldiers attacking the player](https://github.com/makingthematrix/gailibrary/wiki/A-use-case:-soldiers-attacking-the-player)
 11. More about the main loop
 12. More about lazy vals
 13. CUDA
