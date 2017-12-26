@@ -2,7 +2,7 @@
 2. [Cells and values](https://github.com/makingthematrix/gailibrary/wiki/Cells-and-values)
 3. [Functions and the Function Library](https://github.com/makingthematrix/gailibrary/wiki/Functions-and-the-Function-Library)
 4. [lazy vals](https://github.com/makingthematrix/gailibrary/wiki/lazy-vals)
-5. Variables and pseudo-random numbers generators
+5. [Variables and pseudo-random numbers generators](https://github.com/makingthematrix/gailibrary/wiki/Variables-and-pseudo-random-numbers-generators)
 6. Cell types
 7. Graphs
 8. Identifiers
