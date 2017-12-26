@@ -5,7 +5,7 @@
 5. [Variables and pseudo-random numbers generators](https://github.com/makingthematrix/gailibrary/wiki/Variables-and-pseudo-random-numbers-generators)
 6. Cell types
 7. [Graphs](https://github.com/makingthematrix/gailibrary/wiki/Graphs)
-8. Identifiers
+8. [Identifiers](https://github.com/makingthematrix/gailibrary/wiki/Identifiers)
 9. The main loop
 10. A use-case: soldiers attacking the player
 11. More about the main loop
