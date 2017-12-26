@@ -11,5 +11,5 @@
 11. [More about lazy vals](https://github.com/makingthematrix/gailibrary/wiki/More-about-lazy-vals)
 12. [More about the main loop](https://github.com/makingthematrix/gailibrary/wiki/More-about-the-main-loop)
 13. [CUDA](https://github.com/makingthematrix/gailibrary/wiki/CUDA)
-14. JSON
+14. [Serialization](https://github.com/makingthematrix/gailibrary/wiki/Serialization)
 15. What's next?
