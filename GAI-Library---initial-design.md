@@ -4,7 +4,7 @@
 4. [lazy vals](https://github.com/makingthematrix/gailibrary/wiki/lazy-vals)
 5. [Variables and pseudo-random numbers generators](https://github.com/makingthematrix/gailibrary/wiki/Variables-and-pseudo-random-numbers-generators)
 6. Cell types
-7. Graphs
+7. [Graphs](https://github.com/makingthematrix/gailibrary/wiki/Graphs)
 8. Identifiers
 9. The main loop
 10. A use-case: soldiers attacking the player
