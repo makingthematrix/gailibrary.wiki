@@ -3,7 +3,7 @@
 3. [Functions and the Function Library](https://github.com/makingthematrix/gailibrary/wiki/Functions-and-the-Function-Library)
 4. [lazy vals](https://github.com/makingthematrix/gailibrary/wiki/lazy-vals)
 5. [Variables and pseudo-random numbers generators](https://github.com/makingthematrix/gailibrary/wiki/Variables-and-pseudo-random-numbers-generators)
-6. Cell types
+6. [Cell types](https://github.com/makingthematrix/gailibrary/wiki/Cell-types)
 7. [Graphs](https://github.com/makingthematrix/gailibrary/wiki/Graphs)
 8. [Identifiers](https://github.com/makingthematrix/gailibrary/wiki/Identifiers)
 9. The main loop
