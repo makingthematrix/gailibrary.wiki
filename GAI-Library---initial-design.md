@@ -10,6 +10,6 @@
 10. [A use case: Soldiers attacking the player](https://github.com/makingthematrix/gailibrary/wiki/A-use-case:-soldiers-attacking-the-player)
 11. [More about lazy vals](https://github.com/makingthematrix/gailibrary/wiki/More-about-lazy-vals)
 12. [More about the main loop](https://github.com/makingthematrix/gailibrary/wiki/More-about-the-main-loop)
-13. CUDA
+13. [CUDA](https://github.com/makingthematrix/gailibrary/wiki/CUDA)
 14. JSON
 15. What's next?
