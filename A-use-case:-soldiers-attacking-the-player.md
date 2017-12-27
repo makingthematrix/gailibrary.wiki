@@ -2,21 +2,23 @@
 
 We register the Player cell type and create one cell of this type with the name „player” and default values: 
 ```
-new CellType {
+let player = new CellType {
 	type = CellTypeId(„player”)
 	values = { „pos” -> Point2D(4, 1), „rot” -> Arrow2D(1.0, 0.0), „health” -> Percent(100) }
 	lazyVals = {}
 	randomSeed = None
 }
+GAI.cellTypes.register(player)
 ```
-We register the NPC (non=player character) cell type and create two cells of this type, „npc_1” and „npc_2”, with their positions, respectively at nodes 4 and 6:
+We register the NPC (non-player character) cell type and create two cells of this type, „npc_1” and „npc_2”, with their positions, respectively at nodes 4 and 6:
 ```
-new CellType {
+let npc = new CellType {
 	type = CellTypeId(„NPC”)
 	values = { „pos” -> Point2D(0, 0), „rot” -> Arrow2D(1.0, 0.0), „health” -> Percent(100), „ammo” → Percent(100) }
 	lazyVals = {}
 	randomSeed = None
 }
+GAI.cellTypes.register(npc)
 ```
 We assume that the amount of ammo of the player play no role in AI decisions.
 
@@ -25,9 +27,14 @@ We register a spacial graph called „pos”:
 [pos graph]
 
 We invert the position graph, remove the edge (4,6) and register the results as „outofsight” for checking where to hide.
-graphs.register(„outofsight”, graphs(„pos”).copy().invert().remove_edge(4,6))
+```
+GAI.graphs.register(„outofsight”, graphs(„pos”).copy().invert().remove_edge(4,6))
+```
 We copy the position graph, remove node „1” and register the result as „tag”.
-Graphs.register(„tag”, graphs(„pos”).copy().clear_refs() - the same as the position graph, but with refs showing where the NPCs want to go, not where they are.
+```
+GAI.graphs.register(„tag”, graphs(„pos”).copy().clear_refs())
+```
+This is the same as the position graph, but with refs showing where the NPCs want to go, not where they are.
 
 After that we need to register „pos” as the graph which will be updated at the beginning of each iteration with current positions of the player and the NPCs. Evey time NPCs will need to know where they are and where is the player, they will access the graph instead of references to their cells.
 
