@@ -1,3 +1,5 @@
+A cell is a basic component of GAI. It my model an agent in the game or it may be a more abstract entity, helping GAI in the decision-making process.
+
 ```
 struct Cell {
 	id: CellId 
@@ -5,19 +7,21 @@ struct Cell {
 	values: Map<ValueId, Value> 
 	refs: Vector<Cell> 
 	lazyVals: Map<ValueId, Value>
-	tempVars: Map<ValueId, Value> 
+	variables: Map<ValueId, Value> 
 	rnd: Rnd // random numbers generator
 	results: Map<ValueId, Value> 
 }
 ```
 
-Cellular automata emphasise immutable states. The results of computations are stored in a cache and the data is replaced only at the end of the iteration. In theory it means that each function can be run concurrently over a grid of cells.  In practice sometimes this approach turns out to be too restrictive to be practical. Quite often it’s better to have a few small functions called in sequence than one big with all the functionality in it. Especially that it may turn out that some of these small functions do not have to be called at all – but we learn that only after calling the ones before them. Please refer to paragraphs about lazy vals and temp vars to read what the hell am I talking about.
+Cellular automata emphasise immutable states. The results of computations are stored in a cache (the `results` map) and the `values` are replaced only at the end of the iteration. In theory it means that each function working on the cell can be run in parallel, since they don't interfere with each other's data. In practice sometimes this approach turns out to be too restrictive to be practical: sometimes it’s better to have a few small functions called in sequence than one big with all the functionality in it. Especially that it may turn out that some of these small functions do not have to be called at all – but we learn that only after calling the ones before them. Please refer to paragraphs about lazy vals and variables to read what the hell am I talking about.
+
+A value is usually a number, or a simple data structure. All the value types I'm currently thinking about are listed below:
 
 ```
 union Value {
 	intValue: Int
 	floatValue: Double
-	state: State // actually an Int, but mathematical operations are not allowed; 
+	state: State // actually an Int, but mathematical operations are not allowed 
 	pos2D: Point2D
 	pos3D: Point3D
 	arrow2D: Arrow2D
@@ -27,7 +31,7 @@ union Value {
 }
 ```
 
-Point2D and Point3D are implementations of the Point trait:
+`Point2D` and `Point3D` are implementations of the Point trait:
 ```
 trait Point {
 	fn equals(other: Point): Boolean
@@ -36,9 +40,11 @@ trait Point {
 ```
 And that’s it. Generally the only purpose of a point is to distinguish one location from another, and to let us compute the distance between them. How they differ exactly is an implementation detail. (Although I might switch to points and "arrows" from an already existing crate for geometrical operations if I find a suitable one). 
 
+An arrow is a [mathematical vector](https://en.wikipedia.org/wiki/Euclidean_vector) of length 1.0, but „vectors” have a different meaning in programming languages, so I decided to use another name. An `Arrow2D(dx, dy)` is a pair of floats in the range <-1.0, 1.0> and they have to be normalized: `(dx)^2 + (dy)^2 = 1`. The same goes with `Arrow3D(dx, dy, dz)`.
+
 In the future I might expand the list of types available as Values, but I’m pretty sure I want it to be a sealed list of primitives and very simple data structures (points, „arrows”). If you need to use more complex data types in your cells, especially collections, consider instead creating additional cells of a special type and referencing them in the main cell. This approach is more idiomatic. A cell does not necessarily have to be a 1-to-1 representation of an object in the game. It might as well as an abstract entity which helps in computing decisions for other cells.
 
 
 ### The World cell
 
-There’s one special cell, World, of a special type, also World. (Actually, I could think later about some special API for singleton cells). This cell is processed as first in the regular mode and all other cells have references to it by default. It contains all values considered global. For example, it may contain the lazy val for the player being in the room.
+There’s one special cell, `World`, of a special type, also `World`. (Actually, I could think later about some special API for singleton cells). This cell is processed as first in the regular mode and all other cells have references to it by default. It contains all values considered global. For example, [it may contain the lazy val for the player being in the room.](https://github.com/makingthematrix/gailibrary/wiki/A-use-case:-soldiers-attacking-the-player)
