@@ -44,9 +44,7 @@ If NPC has no ammo, it should turn around and run to the closest point invisible
 If health is above that level, NPC should move to the closest node visible to the player and not tagged by another NPC (nor the player).
 Furthermore, if health is low and NPC is retreating, this point does not have to be empty. Tagging of nodes is for tactics: if one node is already tagged by „npc_1”, „npc_2” will look for another node from which it will be able to shoot at the player and quite often that will result in assaulting the player from different directions.  
 
-Shooting cones and computing rotation from positions shows immediately how much vector geometry is needed. There should be a math lbirary for that – I don’t want to do it myself :) I can only provide additional data types: points and arrows.
-
-Arrows are math vectors, but „vectors” have a different meaning in Rust. An Arrow2D(dx, dy) is a pair of floats in the range <-1.0, 1.0> and they have to be normalized: (dx)^2 + (dy)^2 = 1.
+Shooting cones and computing rotation from positions shows immediately how much vector geometry is needed. There should be a math lbirary for that – I don’t want to do it myself :) I can only provide additional data types: [points and "arrows"](https://github.com/makingthematrix/gailibrary/wiki/Cells-and-values).
 
 Now we can define lazy vals:
 ```
