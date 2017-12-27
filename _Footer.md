@@ -1,1 +1,1 @@
-[Go back](https://github.com/makingthematrix/gailibrary/wiki/GAI-Library---initial-design) | [Cells and values](https://github.com/makingthematrix/gailibrary/wiki/Cells-and-values)
+[Go back to the "Initial Design" page](https://github.com/makingthematrix/gailibrary/wiki/GAI-Library---initial-design)
