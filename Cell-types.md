@@ -17,4 +17,4 @@ Later, if we want to create a cell of a given type, we simply call:
 GAI.createCell(cellId: CellId, cellType: CellTypeId, optionalValuesMap: Map<ValueId, Value>)
 ```
 
-Why optional values? Consider for example a soldier NPC. It has ammo and health initially set to `Percent(100)`, and it has `position` and `rotation`, but these are different for every soldier, so we can't set them initially in the cell type. Instead we 
+Why optional values? Consider for example a soldier NPC. It has ammo and health initially set to `Percent(100)`, and it has `position` and `rotation`, but these are different for every soldier, so we can't set them initially in the cell type. Instead we put some artificial values inthe `CellType` (I might want to rethink that in the future) and replace them with the actual position and rotation of the given NPC when creating the cell.
