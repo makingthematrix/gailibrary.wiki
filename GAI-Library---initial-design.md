@@ -6,6 +6,7 @@
 6. [Cell types](https://github.com/makingthematrix/gailibrary/wiki/Cell-types)
 7. [Graphs](https://github.com/makingthematrix/gailibrary/wiki/Graphs)
 8. [Identifiers](https://github.com/makingthematrix/gailibrary/wiki/Identifiers)
+9. [GAI main classes](https://github.com/makingthematrix/gailibrary/wiki/GAI-main-classes)
 9. [The main loop](https://github.com/makingthematrix/gailibrary/wiki/The-main-loop)
 10. [A use case: Soldiers attacking the player](https://github.com/makingthematrix/gailibrary/wiki/A-use-case:-soldiers-attacking-the-player)
 11. [More about lazy vals](https://github.com/makingthematrix/gailibrary/wiki/More-about-lazy-vals)
