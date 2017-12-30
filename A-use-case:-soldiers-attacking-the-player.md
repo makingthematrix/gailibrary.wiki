@@ -1,11 +1,17 @@
+### Setup
+
+In this scenario, the player enters a room and is attacked by two NPCs. The NPCs should come into the range of sight of the player in order to shoot her, but they should try to maintain a reasonable distance. They should also maintain a distance from each other. Ideally, they should attack the player from different angles. When wounded, they should try to hide, but still shooting at the player, unless they're out of ammo.
+
+First, let's draw a map of the room.
+
 [the room’s map]
 
 We register the Player cell type and create one cell of this type with the name „player” and default values: 
 ```
 let player = new CellType {
-	type = CellTypeId(„player”)
-	values = { „pos” -> Point2D(4, 1), „rot” -> Arrow2D(1.0, 0.0), „health” -> Percent(100) }
-	lazyVals = {}
+	type = GAI.ids.cellType(„player”),
+	values = { „pos” -> Point2D(4, 1), „rot” -> Arrow2D(1.0, 0.0), „health” -> Percent(100) },
+	lazyVals = {},
 	randomSeed = None
 }
 GAI.cellTypes.register(player)
@@ -13,9 +19,9 @@ GAI.cellTypes.register(player)
 We register the NPC (non-player character) cell type and create two cells of this type, „npc_1” and „npc_2”, with their positions, respectively at nodes 4 and 6:
 ```
 let npc = new CellType {
-	type = CellTypeId(„NPC”)
-	values = { „pos” -> Point2D(0, 0), „rot” -> Arrow2D(1.0, 0.0), „health” -> Percent(100), „ammo” → Percent(100) }
-	lazyVals = {}
+	type = GAI.ids.cellType(„NPC”),
+	values = { „pos” -> Point2D(0, 0), „rot” -> Arrow2D(1.0, 0.0), „health” -> Percent(100), „ammo” → Percent(100) },
+	lazyVals = {},
 	randomSeed = None
 }
 GAI.cellTypes.register(npc)
@@ -96,22 +102,35 @@ Finally, we can define three functions which will compute result values:
 	// player not in the room – do nothing
   else if ( !npc(„has_ammo”) )  
 	// player in the room, but no ammo – turn around and run away
-    pos.path( pos.node_of(npc.id), npc(„retreat_node” ).nextOrClosest()
+    pos.path( pos.node_of(npc.id), npc(„retreat_node” ).nextOrClosest().position
   else if ( !npc(„player_visible”) ) 
 	// ammo ok, player not visible – go where you see her
-    pos.path( pos.node_of(npc.id), npc(„attack_node”) ).nextOrClosest()
+    pos.path( pos.node_of(npc.id), npc(„attack_node”) ).nextOrClosest().position
   else npc.refs(„player”)(„pos”) // player visible – turn towards her
 }
 
 „shoot”: { npc => npc(„player_in_room”) && npc(„player_visible”) && npc(„has_ammo”) && npc(„is_turned”) } 
 
 „move_towards”: { npc =>
- if ( !npc(„player_in_room”) ) npc(„pos”) // player not in the room – do nothing
+ let pos = graph(„pos”)
+ let npc_node = pos.node_of(npc.id)
+ let goal_node = if ( !npc(„player_in_room”) ) npc_node // player not in the room – do nothing
   else if ( !npc(„has_ammo”) || !npc(„is_healthy”)  
 	// player in the room, but no ammo or wounded – retreat
-    pos.path( pos.node_of(npc.id), npc(„retreat_node” ).nextOrClosest()
+    pos.path( npc_node, npc(„retreat_node”) ).nextOrClosest()
   else // ammo ok, not wounded – attack
-    pos.path( pos.node_of(npc.id), npc(„attack_node”) ).nextOrClosest()
+    pos.path( npc_node, npc(„attack_node”) ).nextOrClosest()
+
+  let tag = graph("tag")
+  match tag.node_of(npc.id) {
+    Some(node) if node == goal_node =>
+    Some(node) => 
+      node.clear_ref(npc.id)
+      tag.add_ref(goal_node.id, npc.id)
+    None => tag.add_ref(goal_node.id, npc.id)
+  }
+
+  goal_node.position
 }
 ```
 These three are registered as functions, the rest as lazy vals. By registering them as lazy vals we declare that they return only one value. The returned value will be stored in the lazy value map of the cell under the same id as the function id. Standard function may return a value, or None, and they may use `npc.set(id: ValueId, value: Value)` to set more (kinda like procedures in Pascal). The returned value will be added to the list of results of the cell. This approach is useful when creating new values („results”) which then will be read by external code. The second approach – setting values directly – might make sense if we want to update the values of the cell for the next iteration.
