@@ -12,6 +12,5 @@
 11. [A use case: Soldiers attacking the player (iteration)](https://github.com/makingthematrix/gailibrary/wiki/A-use-case:-soldiers-attacking-the-player-(iteration))
 12. [More about lazy vals](https://github.com/makingthematrix/gailibrary/wiki/More-about-lazy-vals)
 13. [More about the main loop](https://github.com/makingthematrix/gailibrary/wiki/More-about-the-main-loop)
-14. [CUDA](https://github.com/makingthematrix/gailibrary/wiki/CUDA)
-15. [Serialization](https://github.com/makingthematrix/gailibrary/wiki/Serialization)
-16. What's next?
+14. What's next: [CUDA](https://github.com/makingthematrix/gailibrary/wiki/CUDA)
+15. What's next: [Serialization](https://github.com/makingthematrix/gailibrary/wiki/Serialization)
