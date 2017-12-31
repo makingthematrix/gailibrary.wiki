@@ -9,7 +9,7 @@
 9. [GAI main classes](https://github.com/makingthematrix/gailibrary/wiki/GAI-main-classes)
 9. [The main loop](https://github.com/makingthematrix/gailibrary/wiki/The-main-loop)
 10. [A use case: Soldiers attacking the player (setup)](https://github.com/makingthematrix/gailibrary/wiki/A-use-case:-soldiers-attacking-the-player-(setup))
-11. [A use case: Soldiers attacking the player (setup)](https://github.com/makingthematrix/gailibrary/wiki/A-use-case:-soldiers-attacking-the-player-(iteration))
+11. [A use case: Soldiers attacking the player (iteration)](https://github.com/makingthematrix/gailibrary/wiki/A-use-case:-soldiers-attacking-the-player-(iteration))
 12. [More about lazy vals](https://github.com/makingthematrix/gailibrary/wiki/More-about-lazy-vals)
 13. [More about the main loop](https://github.com/makingthematrix/gailibrary/wiki/More-about-the-main-loop)
 14. [CUDA](https://github.com/makingthematrix/gailibrary/wiki/CUDA)
