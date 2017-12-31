@@ -8,9 +8,10 @@
 8. [Identifiers](https://github.com/makingthematrix/gailibrary/wiki/Identifiers)
 9. [GAI main classes](https://github.com/makingthematrix/gailibrary/wiki/GAI-main-classes)
 9. [The main loop](https://github.com/makingthematrix/gailibrary/wiki/The-main-loop)
-10. [A use case: Soldiers attacking the player](https://github.com/makingthematrix/gailibrary/wiki/A-use-case:-soldiers-attacking-the-player)
-11. [More about lazy vals](https://github.com/makingthematrix/gailibrary/wiki/More-about-lazy-vals)
-12. [More about the main loop](https://github.com/makingthematrix/gailibrary/wiki/More-about-the-main-loop)
-13. [CUDA](https://github.com/makingthematrix/gailibrary/wiki/CUDA)
-14. [Serialization](https://github.com/makingthematrix/gailibrary/wiki/Serialization)
-15. What's next?
+10. [A use case: Soldiers attacking the player (setup)](https://github.com/makingthematrix/gailibrary/wiki/A-use-case:-soldiers-attacking-the-player-(setup))
+11. [A use case: Soldiers attacking the player (setup)](https://github.com/makingthematrix/gailibrary/wiki/A-use-case:-soldiers-attacking-the-player-(iteration))
+12. [More about lazy vals](https://github.com/makingthematrix/gailibrary/wiki/More-about-lazy-vals)
+13. [More about the main loop](https://github.com/makingthematrix/gailibrary/wiki/More-about-the-main-loop)
+14. [CUDA](https://github.com/makingthematrix/gailibrary/wiki/CUDA)
+15. [Serialization](https://github.com/makingthematrix/gailibrary/wiki/Serialization)
+16. What's next?
