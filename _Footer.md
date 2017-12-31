@@ -1,1 +1,1 @@
-[Go to the main page](https://github.com/makingthematrix/gailibrary/wiki/GAI-Library---initial-design)
+[Initial Design - the main page](https://github.com/makingthematrix/gailibrary/wiki/Initial-Design)
