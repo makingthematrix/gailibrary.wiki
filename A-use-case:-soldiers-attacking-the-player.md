@@ -4,7 +4,8 @@ In this scenario, the player enters a room and is attacked by two NPCs. The NPCs
 
 First, let's draw a map of the room.
 
-[the room’s map]
+![GAI position graph](https://drive.google.com/open?id=11kn5RBU5Y9Q266v9TOTOK_KyB0FQyvsl)
+(It's a very professional graph made with very professional tools, I know)
 
 We register the Player cell type and create one cell of this type with the name „player” and default values: 
 ```
