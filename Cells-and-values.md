@@ -18,7 +18,7 @@ Cellular automata emphasise immutable states. The results of computations are st
 A value is usually a number or a simple data structure. All the value types I'm currently thinking about are listed below:
 
 ```
-union Value {
+enum Value {
 	intValue: Int
 	floatValue: Double
 	state: State // actually an Int, but mathematical operations are not allowed 
