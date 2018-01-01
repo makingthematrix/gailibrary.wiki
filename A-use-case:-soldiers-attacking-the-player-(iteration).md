@@ -1,5 +1,4 @@
-
-Okay, so with all this in place we can simulate an iteration. We start with updating the player's and the NPCs' positions. At first, the player is outside room and the NPCs are at their initial positions.
+Okay, so with all this in place we can simulate an iteration. We start with updating the player's and the NPCs' positions. At first, the player is outside room and the NPCs are at their initial positions. So, assuming that there are game objects modelling the player and the NPCs, and that these objects implement GAI traits for creating, setting, and collecting data from cells, it should look like this: 
 ```
 GAI.cells.create(npc_1)
 GAI.cells.create(npc_2)
@@ -12,7 +11,19 @@ Then we run GAI, just once:
 GAI.run()
 ```
 
-For each cell, functions "move_towards", "turn_towards", and "shoot" are called in parallel. Functions calculating lazy vals are called by them when needed. Note that it means some of the lazy vals might be calculated twice if two main functions call them in the same time. This is ok: we waste a bit of CPU time, but there is no race condition, and the results of both calls will be the same. Eventually the lazy vals could be synchronized: If one thread calculated the lazy val, the other waits for the result instead of doing the same. 
+And then we collect the results and destroy the cells:
+```
+GAI.cells.get(npc_1)
+GAI.cells.remove(npc_1)
+GAI.cells.get(npc_2)
+GAI.cells.remove(npc_2)
+if (player_entered_the_room) {
+  GAI.cells.get(player)
+  GAI.cells.remove(player)
+}
+```
+
+During the iteration functions `"move_towards"`, `"turn_towards"`, and `"shoot"` are called in parallel for each cell. Functions calculating lazy vals are called by them when needed. Note that it means some of the lazy vals might be calculated twice if two main functions call them in the same time. This is ok: we waste a bit of CPU time, but there is no race condition, and the results of both calls will be the same. Eventually the lazy vals could be synchronized: If one thread calculated the lazy val, the other waits for the result instead of doing the same. 
 
 If the player is not in the room, the NPCs will just stay at their initial positions. Lazy vals are not calculated and the iteration ends. The things start to get interesting when we add the player.
 
