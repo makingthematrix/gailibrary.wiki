@@ -13,9 +13,9 @@ struct Cell {
 }
 ```
 
-Cellular automata emphasise immutable states. The results of computations are stored in a cache (the `results` map) and the `values` are replaced only at the end of the iteration. In theory it means that each function working on the cell can be run in parallel, since they don't interfere with each other's data. In practice sometimes this approach turns out to be too restrictive to be practical: sometimes it’s better to have a few small functions called in sequence than one big with all the functionality in it. Especially that it may turn out that some of these small functions do not have to be called at all – but we learn that only after calling the ones before them. Please refer to paragraphs about lazy vals and variables to read what the hell am I talking about.
+Cellular automata emphasise immutable states. The results of computations are stored in a cache (the `results` map) and the `values` are replaced only at the end of the iteration. In theory it means that each function working on the cell can be run in parallel, since they don't interfere with each other's data. In practice sometimes this approach turns out to be too restrictive to be practical: sometimes it’s better to have a few small functions called in sequence than one big with all the functionality in it. Especially that it may turn out that some of these small functions do not have to be called at all – but we learn that only after calling the ones before them. Please refer to paragraphs about [lazy vals](https://github.com/makingthematrix/gailibrary/wiki/lazy-vals) and [variables](https://github.com/makingthematrix/gailibrary/wiki/Variables-and-pseudo-random-numbers-generators) to read what the hell am I talking about.
 
-A value is usually a number, or a simple data structure. All the value types I'm currently thinking about are listed below:
+A value is usually a number or a simple data structure. All the value types I'm currently thinking about are listed below:
 
 ```
 union Value {
@@ -47,4 +47,4 @@ In the future I might expand the list of types available as Values, but I’m pr
 
 ### The World cell
 
-There’s one special cell, `World`, of a special type, also `World`. (Actually, I could think later about some special API for singleton cells). This cell is processed as first in the regular mode and all other cells have references to it by default. It contains all values considered global. For example, [it may contain the lazy val for the player being in the room.](https://github.com/makingthematrix/gailibrary/wiki/A-use-case:-soldiers-attacking-the-player)
+There’s one special cell, `World`, of a special type, also `World`. (Actually, I could think later about some special API for singleton cells). This cell is processed as first in the regular mode and all other cells have references to it by default. It contains all values considered global. For example, [it may contain the lazy val for the player being in the room.](https://github.com/makingthematrix/gailibrary/wiki/A-use-case:-soldiers-attacking-the-player-(setup))
