@@ -8,10 +8,7 @@ Whoa. I know. That’s a lot. Actually, I don’t have much free time, so by nec
 
 ### Some remarks
 
-In this article I’m going to use words „parallel” and „concurrent” as synonyms. I’m aware of subtle differences between them, but for all practical reasons they don’t matter much. 
-
-Also, I’m going to use interchangeably terms „agents” and „the player and non-player characters”, simply because the former is shorter. 
-
-Please take note that English is not my native language, so there will be some errors in the text. I will edit the article a few times after publishing it anyway, and hopefully I will be able to fix my mistakes during these edits.
-
-In the text I’m going to use pseudo-code, something in-between Scala and Rust.
+* In this document I’m going to use words „parallel” and „concurrent” as synonyms. I’m aware of subtle differences between them, but for all practical reasons they don’t matter much. 
+* Also, I’m going to use interchangeably terms „agents” and „the player and non-player characters”, simply because the former is shorter. 
+* Please take note that English is not my native language, so there will be some errors in the text. I will edit the article a few times after publishing it anyway, and hopefully I will be able to fix my mistakes during these edits.
+* The pseudocode used in the text is something in-between Scala and Rust.
