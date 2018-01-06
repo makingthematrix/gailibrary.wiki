@@ -22,27 +22,25 @@ enum Value {
 	intValue: Int
 	floatValue: Double
 	state: State // actually an Int, but mathematical operations are not allowed 
-	pos2D: Point2D
-	pos3D: Point3D
-	arrow2D: Arrow2D
-	arrow3D: Arrow3D
+	position: Position
+	rotation: Rotation
 	percent: Percent // an Int in the range <0-100>
 	date: Date
 }
 ```
 
-`Point2D` and `Point3D` are implementations of the Point trait:
+`Position` is a 3d point and it implements the `Point` trait:
 ```
 trait Point {
 	fn equals(other: Point): Boolean
 	fn distance(other: Point): Float
 }
 ```
-And that’s it. Generally the only purpose of a point is to distinguish one location from another, and to let us compute the distance between them. How they differ exactly is an implementation detail. (Although I might switch to points and "arrows" from an already existing crate for geometrical operations if I find a suitable one). 
+And that’s it. Generally the only purpose of a point is to distinguish one location from another, and to let us compute the distance between them. How they differ exactly is an implementation detail. (Although I might switch to points and mathematical vectors from an already existing crate for geometrical operations if I find a suitable one). 
 
-An arrow is a [mathematical vector](https://en.wikipedia.org/wiki/Euclidean_vector) of length 1.0, but „vectors” have a different meaning in programming languages, so I decided to use another name. An `Arrow2D(dx, dy)` is a pair of floats in the range <-1.0, 1.0> and they have to be normalized: `(dx)^2 + (dy)^2 = 1`. The same goes with `Arrow3D(dx, dy, dz)`.
+A `Rotation` is a [mathematical vector](https://en.wikipedia.org/wiki/Euclidean_vector) of length 1.0, but „vectors” have a different meaning in programming languages, so I decided to use another name. An `Rotation(dx, dy, dz)` is a triple of floats in the range <-1.0, 1.0> and they have to be normalized: `(dx)^2 + (dy)^2 (dz)^2 = 1`.
 
-In the future I might expand the list of types available as Values, but I’m pretty sure I want it to be a sealed list of primitives and very simple data structures (points, „arrows”). If you need to use more complex data types in your cells, especially collections, consider instead creating additional cells of a special type and referencing them in the main cell. This approach is more idiomatic. A cell does not necessarily have to be a 1-to-1 representation of an object in the game. It might as well as an abstract entity which helps in computing decisions for other cells.
+In the future I might expand the list of types available as Values, but I’m pretty sure I want it to be a sealed list of primitives and very simple data structures (points, math vectors). If you need to use more complex data types in your cells, especially collections, consider instead creating additional cells of a special type and referencing them in the main cell. This approach is more idiomatic. A cell does not necessarily have to be a 1-to-1 representation of an object in the game. It might as well as an abstract entity which helps in computing decisions for other cells.
 
 
 ### The World cell
