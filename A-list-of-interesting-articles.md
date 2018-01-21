@@ -1,0 +1,1 @@
+http://cantrip.org/rust-vs-c++.html
