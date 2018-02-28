@@ -1,8 +1,8 @@
 Everywhere in the pseudocode I use strings as identifiers. It would work in real code if I wanted GAI to be used only in Rust. GAI could work on string references which are quick to compare. But as soon as the user starts to register new identifiers dynamically, be it through external API (C, Lua, ...), or even in Rust, but through operations on string objects (because why not), GAI will be forced to compare strings by content. So I think it will make much more sense to have identifiers as integers and an `Identifiers` class to register them. At registration, the new id will be associated with a string constant. Each method using identifiers will eventually have a complementary method (a macro?) using the string equivalent of the id, so it will be possible to use strings for better readability first, and then to replace them with integers in the production mode. 
 
 ```
-let HEALTH = GAI.ids.register(„health”)
-npc.get!(„health”) // works only in debug
+let HEALTH = GAI.ids.reg_value("health")
+npc.get_d("health")// works only in debug
 npc.get(HEALTH)    // both in debug and production
 ```
 
