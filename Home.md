@@ -1,1 +1,2 @@
-[Go to the Initial Design main page](https://github.com/makingthematrix/gailibrary/wiki/Initial-Design)
+* [Initial Design main page](https://github.com/makingthematrix/gailibrary/wiki/Initial-Design)
+* [A bunch of links to articles](https://github.com/makingthematrix/gailibrary/wiki/A-list-of-interesting-articles)
