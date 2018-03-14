@@ -12,3 +12,6 @@ It’s easy to see that there will be a lot of operations on sets of identifiers
 
 
 I’m thinking about either finding a better suited crate or implementing one myself, trading universality for simplicity and speed. The number of all ids in GAI will probably never be bigger than a few thousands, so a set and a map could be implemented as vectors. In the case of a set itwould a vector of booleans (if the id is there, the corresponding entry in the vector is true); in the case of a map - a vector of references to values.  
+
+
+[Graphs](https://github.com/makingthematrix/gailibrary/wiki/Graphs) <- | -> [GAI main classes](https://github.com/makingthematrix/gailibrary/wiki/GAI-main-classes) 
