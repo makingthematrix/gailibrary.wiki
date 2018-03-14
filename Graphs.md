@@ -15,3 +15,5 @@ new GraphBuilder.add(nodeId1).chain(nodeId2).use(nodeId1).chain(nodeId3).build()
 
 A spatial graph is a special kind of graph whose nodes, apart from the ids, have also positions. Two different nodes in a spatial graph cannot have the same position. 
 This means an optimization is possible: If all points were created by a, uhm, `PointFactory`, it could remember points by their positions and for the same position return the same point, which then would be equal by reference. Not sure if it’s worth, though.
+
+[Cell types](https://github.com/makingthematrix/gailibrary/wiki/Cell-types) <- | -> [Identifiers](https://github.com/makingthematrix/gailibrary/wiki/Identifiers) 
