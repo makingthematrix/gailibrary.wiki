@@ -8,17 +8,10 @@ Lots of graphs' methods return ids or pairs of ids (edges) as sets. Then we can 
 
 Another useful feature in graphs is path-finding. Given two ids the A* algorithm may find the shortest path between them. The result is stored in a hash table, so all consecutive calls will simply use it.
 
-Usually edges has weight = 1.0, but it can be changed. 
+Graphs are complex data structures. I think about creating a bunch of utility methods for creating and manipulating them. Fortunately, in my other project I have dealt with a similar issue when constructing a neural network. I will use some of the same ideas, like builders and default arguments (which in Rust means macros). For example, if you call `new Graph(nodes: Set<NodeId>)` GAI will create a non-weighted two-directional graph where each two nodes are connected. Alternatively, you can provide only edges: `new Graph(edges: Set<(NodeId, NodeId)>)` will create a non-weighted two-directional graph with nodes deduced form the edges. This should cover most spatial graphs. For more complex designs you can use a builder:
+```
+new GraphBuilder.add(nodeId1).chain(nodeId2).use(nodeId1).chain(nodeId3).build()
+```
 
-A graph can be created from a set of edges:
-```
-new Graph(edges: Set<(NodeId, NodeId)>, directed: Boolean)
-```
-A separate set of nodes is not necessary, because we assume the graph is connected. If the directed flag is set to true, the constructor will create inverted edges if necessary, otherwise only those from the set will be used.
-
-Or you can use a builder:
-```
-new GraphBuilder.add(NodeId).connect(NodeId).use(NodeId).chain(NodeId).build()
-```
-A spatial graph is a special kind of graph whose nodes, apart from the ids, have also points. Two different nodes in a spatial graph cannot have points which are equal. 
-This means an optimization is possible: If all points were created by a, uhm, PointFactory, it could remember points by their positions and for the same position return the same point, which then would be equal by reference. Not sure if it’s worth, though.
+A spatial graph is a special kind of graph whose nodes, apart from the ids, have also positions. Two different nodes in a spatial graph cannot have the same position. 
+This means an optimization is possible: If all points were created by a, uhm, `PointFactory`, it could remember points by their positions and for the same position return the same point, which then would be equal by reference. Not sure if it’s worth, though.
