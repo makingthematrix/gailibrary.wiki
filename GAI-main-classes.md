@@ -16,4 +16,4 @@ This might be a good moment to stop and think about what form of Dependency Inje
 
 Apart from the `GAI` data structure, the library will provide a few utility classes with generic functions, function builders, operations on sets, etc. - anything that may make the programmer's work easier. I hope that in the future I will be able to expand these classes with new functions written by others, or by me but because of the feedback I'll get from people using GAI.
 
-[Graphs](https://github.com/makingthematrix/gailibrary/wiki/Graphs) <- | -> [GAI main classes](https://github.com/makingthematrix/gailibrary/wiki/GAI-main-classes) 
+[Identifiers](https://github.com/makingthematrix/gailibrary/wiki/Identifiers) <- | -> [GAI main classes](https://github.com/makingthematrix/gailibrary/wiki/GAI-main-classes) 
